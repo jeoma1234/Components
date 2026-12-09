@@ -1,0 +1,62 @@
+ComponentDefinitions:
+  SwipeCarousel:
+    DefinitionType: CanvasComponent
+    Description: Native horizontal card carousel
+    AccessAppScope: false
+    CustomProperties:
+      Items:
+        PropertyKind: Input
+        DataType: Table
+        DisplayName: Items
+        Description: Cards with Title and Subtitle
+        Default: =Table({Title:"Dashboard",Subtitle:"Overview"},{Title:"Tasks",Subtitle:"Open tasks"},{Title:"Reports",Subtitle:"Results"})
+      AccentColor:
+        PropertyKind: Input
+        DataType: Color
+        DisplayName: Accent color
+        Description: Selected card color
+        Default: =RGBA(37,99,235,1)
+      SelectedTitle:
+        PropertyKind: Output
+        DataType: Text
+        DisplayName: Selected title
+        Description: Title of selected card
+    Properties:
+      Width: =640
+      Height: =240
+      SelectedTitle: =galSwipe.Selected.Title
+    Children:
+      - galSwipe:
+          Control: Gallery@2.15.0
+          Variant: Horizontal
+          Properties:
+            Items: =SwipeCarousel.Items
+            Width: =Parent.Width
+            Height: =Parent.Height
+            TemplateSize: =Max(100,Self.Width-32)
+            TemplatePadding: =8
+            ShowNavigation: =true
+            ShowScrollbar: =true
+          Children:
+            - cardTitle:
+                Control: Label@2.5.1
+                Properties:
+                  Text: =ThisItem.Title
+                  X: =8
+                  Y: =8
+                  Width: =Parent.TemplateWidth-16
+                  Height: =56
+                  Size: =22
+                  Color: =Color.White
+                  Fill: =SwipeCarousel.AccentColor
+                  OnSelect: =Select(Parent)
+            - cardSubtitle:
+                Control: Label@2.5.1
+                Properties:
+                  Text: =ThisItem.Subtitle
+                  X: =8
+                  Y: =64
+                  Width: =Parent.TemplateWidth-16
+                  Height: =Max(0,Parent.TemplateHeight-72)
+                  Fill: =RGBA(245,247,250,1)
+                  OnSelect: =Select(Parent)
