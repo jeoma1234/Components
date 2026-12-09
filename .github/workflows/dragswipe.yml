@@ -1,0 +1,38 @@
+name: Build DragSwipe
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'DragSwipe/**'
+      - '.github/workflows/dragswipe.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: DragSwipe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: npm install
+      - run: npm run build
+      - run: dotnet tool install --global Microsoft.PowerApps.CLI.Tool
+      - shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path Solution
+          Set-Location Solution
+          pac solution init --publisher-name Components --publisher-prefix cmp
+          pac solution add-reference --path ..
+          dotnet build --configuration Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DragSwipe-solution
+          path: DragSwipe/Solution/bin/Release/*.zip
+          if-no-files-found: error
