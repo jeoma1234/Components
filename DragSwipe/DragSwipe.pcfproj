@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.PowerApps.MSBuild.Pcf/1.43.6"><PropertyGroup><Name>DragSwipe</Name><ProjectGuid>f782cdf2-0e91-4bc4-a401-8c83c7bded12</ProjectGuid><OutputPath>$(MSBuildThisFileDirectory)out\controls</OutputPath></PropertyGroup></Project>
