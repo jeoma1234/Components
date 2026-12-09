@@ -1,0 +1,2 @@
+# SwipeScreen 2.0
+Native Canvas source prototype based on the original nine-slider gesture technique. Five looping pages, responsive card, dark navy styling, page indicators and previous/next controls. The global varSwipeScreenPage is shared across instances. This source is not an exported .msapp and has not been validated in Power Apps Studio. Original app and its corporate connection metadata are intentionally excluded from this public repository. Slider overlays can intercept interactions with content. No PCF or Solution.
