@@ -1,0 +1,2 @@
+# SwipeCarousel
+Native Canvas component source draft. No PCF or solution required for a native implementation. Horizontal gallery with built-in navigation and scrollbar, configurable Items and AccentColor, SelectedTitle output. Mouse grab dragging is not supported. This YAML is a source reference, not an importable .msapp. It has not been validated in Studio. Microsoft documents that extracted pa.yaml is read-only and direct component file import is retired. A maker must create and publish the component in a Canvas Component Library to use it.
